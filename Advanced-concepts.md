@@ -103,3 +103,171 @@ Java developers convention ke hisaab se in letters ka use karte hain:
 
 @FunctionalInterface - Ensure karta hai ki interface mein sirf ek hi abstract method ho (Lambda expressions ke liye).
 
+## Custom annotation
+for example if you have a something to mast , example phone number, adhar card, AC number you dont want to show the full so you have to customized it for all 3 times, but when you use custom annotation, you just need to add the annotation and the values will be masked:
+eg: using below example we are showing that we can the author of the method 
+
+```java
+import java.lang.annotation.*;
+import java.lang.reflect.Method;
+
+// 1. Custom Annotation Define Karna
+@Retention(RetentionPolicy.RUNTIME) // Runtime par read karne ke liye zaroori
+@Target(ElementType.METHOD)         // Yeh sirf methods par lagaya ja sakega
+@interface Info {
+    String author() default "Unknown"; // Default value ke saath element
+    int version() default 1;
+}
+
+// 2. Annotation ko Use Karna
+class Demo {
+    @Info(author = "Rahul", version = 2)
+    public void myTask() {
+        System.out.println("Task chal raha hai...");
+    }
+}
+
+// 3. Runtime par Annotation ki Value Read Karna (Reflection se)
+public class Main {
+    public static void main(String[] args) throws Exception {
+        Demo obj = new Demo();
+        obj.myTask();
+
+        // Method ka reference lekar uska annotation padhna
+        Method method = obj.getClass().getMethod("myTask");
+        if (method.isAnnotationPresent(Info.class)) {
+            Info info = method.getAnnotation(Info.class);
+            System.out.println("Author: " + info.author());
+            System.out.println("Version: " + info.version());
+        }
+    }
+}
+```
+
+## Regular Expressions
+
+A regular expression is a sequence of characters that forms a search pattern. When you search for data in a text, you can use this search pattern to describe what you are searching for.
+
+A regular expression can be a single character, or a more complicated pattern.
+
+
+Regular expressions can be used to perform all types of text search and text replace operations.
+
+Java does not have a built-in Regular Expression class, but we can import the java.util.regex package to work with regular expressions. The package includes the following classes:
+
+Pattern Class - Defines a pattern (to be used in a search)
+Matcher Class - Used to search for the pattern
+PatternSyntaxException Class - Indicates syntax error in a regular expression pattern
+
+```java
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+public class Main {
+  public static void main(String[] args) {
+    Pattern pattern = Pattern.compile("w3schools", Pattern.CASE_INSENSITIVE);
+    Matcher matcher = pattern.matcher("Visit W3Schools!");
+    boolean matchFound = matcher.find();
+    if(matchFound) {
+      System.out.println("Match found");
+    } else {
+      System.out.println("Match not found");
+    }
+  }
+}
+// Outputs Match found
+```
+- the pattern is created using the Pattern.compile() method
+- first parameter indicates which pattern is being searched for and the second parameter has a flag to indicates that the search should be case-insensitive. The second parameter is optional.
+- The matcher() method is used to search for the pattern in a string.
+
+
+### Flags
+Flags in the compile() method change how the search is performed. Here are a few of them:
+
+Pattern.CASE_INSENSITIVE - The case of letters will be ignored when performing a search.
+Pattern.LITERAL - Special characters in the pattern will not have any special meaning and will be treated as ordinary characters when performing a search.
+Pattern.UNICODE_CASE - Use it together with the CASE_INSENSITIVE flag to also ignore the case of letters outside of the English alphabet
+
+
+## Threads
+ 
+- Threads allows a program to operate more efficiently by doing multiple things at the same time.
+- Threads can be used to perform complicated tasks in the background without interrupting the main program.
+
+### Creating a Thread
+- There are two ways to create a thread. It can be created by extending the Thread class and overriding its run() method:
+
+Eg: Exrending
+
+```java
+public class Main extends Thread {
+  public void run() {
+    System.out.println("This code is running in a thread");
+  }
+}
+```
+
+Eg: Another way to create a thread is to implement the Runnable interface:
+
+```java
+public class Main implements Runnable {
+  public void run() {
+    System.out.println("This code is running in a thread");
+  }
+}
+```
+
+- Running Threads - If the class extends the Thread class, the thread can be run by creating an instance of the class and call its start() method:
+
+```java
+public class Main extends Thread {
+  public static void main(String[] args) {
+    Main thread = new Main();
+    thread.start();
+    System.out.println("This code is outside of the thread");
+  }
+  public void run() {
+    System.out.println("This code is running in a thread");
+  }
+}
+```
+
+- If the class implements the Runnable interface, the thread can be run by passing an instance of the class to a Thread object's constructor and then calling the thread's start() method:
+```java
+public class Main implements Runnable {
+  public static void main(String[] args) {
+    Main obj = new Main();
+    Thread thread = new Thread(obj);
+    thread.start();
+    System.out.println("This code is outside of the thread");
+  }
+  public void run() {
+    System.out.println("This code is running in a thread");
+  }
+}
+```
+- Differences between "extending" and "implementing" Threads
+The major difference is that when a class extends the Thread class, you cannot extend any other class, but by implementing the Runnable interface, it is possible to extend from another class as well, like: class MyClass extends OtherClass implements Runnable.
+
+## Concurrency Problems
+Because threads run at the same time as other parts of the program, there is no way to know in which order the code will run. When the threads and main program are reading and writing the same variables, the values are unpredictable. The problems that result from this are called concurrency problems.
+
+```java
+public class Main extends Thread {
+  public static int amount = 0;
+
+  public static void main(String[] args) {
+    Main thread = new Main();
+    thread.start();
+    System.out.println(amount);
+    amount++;
+    System.out.println(amount);
+  }
+
+  public void run() {
+    amount++;
+  }
+}
+```
+
