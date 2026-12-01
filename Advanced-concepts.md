@@ -294,4 +294,45 @@ public class Main extends Thread {
 }
 ```
 
+## Lambda Expressions
+
+A lambda expression is a short block of code that takes in parameters and returns a value.
+Lambdas look similar to methods, but they do not need a name, and they can be written right inside a method body.
+
+Syntax:
+(parameter1, parameter2) -> {
+  // code block
+  return result;
+}
+
+Basic example
+```java
+import java.util.ArrayList;
+import java.util.function.Consumer;
+
+public class Main {
+  public static void main(String[] args) {
+    ArrayList<Integer> numbers = new ArrayList<Integer>();
+    numbers.add(5);
+    numbers.add(9);
+    numbers.add(8);
+    numbers.add(1);
+    
+    Consumer<Integer> method = (n) -> { System.out.println(n); };
+    numbers.forEach(method);
+  }
+}
+```
+
+## references (::)
+
+
+
+## Optional
+
+
+
+
+
+
 
