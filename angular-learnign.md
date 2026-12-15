@@ -75,5 +75,29 @@ Angular created a folder src/app/terms/ with 4 files inside it:
 • terms.component.ts → The TypeScript class that controls this page
 • terms.component.spec.ts → Automated tests (we can ignore this for now)
 
+--------------
+Learning:
+
+- AngularJS extends HTML with new attributes.
+- AngularJS is perfect for Single Page Applications (SPAs).
+
+We can also use angular as lib in the html page like below :
+
+```html
+<!DOCTYPE html>
+<html lang="en-US">
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+<body>
+
+<div ng-app="">
+  <p>Name : <input type="text" ng-model="name"></p>
+  <h1>Hello {{name}}</h1>
+</div>
+
+</body>
+</html>
+```
+
+
 
  
