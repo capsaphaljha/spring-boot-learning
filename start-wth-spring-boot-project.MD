@@ -89,6 +89,10 @@ spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 ```
 
 
+---- Folder structure --- 
+
+
+
 ----  Dependency list ---
 
 ### Spring Data JPA
