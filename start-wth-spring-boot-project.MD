@@ -55,5 +55,60 @@ public class ProjectInfo {
 @GetMapping("/info") - On method only: here is the child path
 
 NOTE: When you type the code dependency will automatically add by your editor, if not then you have to manually add those
+---
+
+
+## how to connect with DB, here we will connect with postgrey SQL
+1. add 2 deps in the pom.xml (you can search on web for dependencies)
+    - Spring Data JPA
+    - PostgreSQL Driver
+
+After adding decency, you editor will show notification to reload the deps, if not then manually do it using CLI  
+
+Command to repload deps:
+
+```cmd
+here is the command
+
+```
+Now we need to update the properties in below file: src\main\resources\application.properties
+
+```properties
+spring.application.name=ems
+
+# Database Connection
+spring.datasource.url=jdbc:postgresql://localhost:5432/db_name
+spring.datasource.username=db_user_name
+spring.datasource.password=db_password
+
+# JPA & Hibernate Settings
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+
+```
+
+
+----  Dependency list ---
+
+### Spring Data JPA
+
+```xml
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-jpa</artifactId>
+</dependency>
+```
+
+### PostgreSQL Driver
+```xml
+<dependency>
+    <groupId>org.postgresql</groupId>
+    <artifactId>postgresql</artifactId>
+    <scope>runtime</scope>
+</dependency>
+```
+
+
 
 
